@@ -57,6 +57,10 @@ flowchart LR
 **Products.** Change prices, stock, visibility, details and photos. Changes are live at once, with no publishing.
 Prices are in whole taka. Photos are made smaller before upload.
 
+**Packages.** A package is a normal product in the **Packages** category, so it is priced, hidden and ordered the same way.
+The first line of its description shows on its card, and the home page shows the first six packages. Line breaks typed in
+a description show in the shop.
+
 **Sales.** Totals by period, using Bangladesh time. They count product money only, without delivery charges,
 and leave out cancelled orders.
 

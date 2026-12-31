@@ -16,7 +16,7 @@ The admin page is at `/admin`.
 ## Go live
 
 **1. Create the database.** Make a free project at supabase.com. In **SQL Editor**, run
-`supabase/schema.sql`, then `supabase/seed.sql` (your 27 products).
+`supabase/schema.sql`, then `supabase/seed.sql` (27 products and 12 packages).
 
 **2. Turn off public sign-ups.** In **Authentication > Sign In / Providers**, disable new user sign-ups.
 

@@ -1,4 +1,6 @@
-export const CATEGORIES = ['Lights', 'Locks', 'Tyres & air', 'Riding gear', 'Cleaning & care', 'Styling']
+/** Packages are ordinary products in this category. They get their own section on the home page. */
+export const PACKAGES = 'Packages'
+export const CATEGORIES = [PACKAGES, 'Lights', 'Locks', 'Tyres & air', 'Riding gear', 'Cleaning & care', 'Styling']
 /** Shop's WhatsApp number, shown to customers. */
 export const WHATSAPP = '+880 1680-622993'
 export const whatsapp = (text: string) => `https://wa.me/${WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`

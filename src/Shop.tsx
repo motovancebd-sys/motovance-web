@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Backpack, Banknote, CircleCheck, Gauge, Gem, Lightbulb, Lock, PhoneCall, Plus, Search, ShoppingBag, ShoppingCart, SprayCan, Tag, Trash2, type LucideIcon, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Backpack, Banknote, CircleCheck, Gauge, Gem, Lightbulb, Lock, MapPin, Package, Phone, PhoneCall, Plus, Search, ShoppingBag, ShoppingCart, SprayCan, Tag, Trash2, type LucideIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 import { api, mode, type Product } from './api'
-import { CATEGORIES, cleanPhone, errorText, sum, taka, WHATSAPP, whatsapp } from './util'
+import { CATEGORIES, PACKAGES, cleanPhone, errorText, sum, taka, WHATSAPP, whatsapp } from './util'
 import WhatsAppIcon from './WhatsAppIcon'
 
 type CartMap = Record<string, number>
@@ -32,19 +32,22 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 }
 
 const catUrl = (c: string) => `/?c=${encodeURIComponent(c)}`
-const ICONS: Record<string, LucideIcon> = { Lights: Lightbulb, Locks: Lock, 'Tyres & air': Gauge, 'Riding gear': Backpack, 'Cleaning & care': SprayCan, Styling: Gem }
+const ICONS: Record<string, LucideIcon> = { [PACKAGES]: Package, Lights: Lightbulb, Locks: Lock, 'Tyres & air': Gauge, 'Riding gear': Backpack, 'Cleaning & care': SprayCan, Styling: Gem }
 const CatIcon = ({ c }: { c: string }) => { const I = ICONS[c] ?? Tag; return <I aria-hidden="true" /> }
 const useTitle = (t: string) => useEffect(() => { document.title = t }, [t])
 
 export function Layout() {
   const { count } = useShop()
-  const { pathname, search } = useLocation()
+  const { pathname, search, hash } = useLocation()
   const nav = useNavigate()
   const params = new URLSearchParams(search)
   const home = pathname === '/', cat = home ? params.get('c') ?? '' : '', q = home ? params.get('q') ?? '' : ''
   const [text, setText] = useState(q)
   useEffect(() => setText(q), [q, pathname])
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname, cat])
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, cat, hash])
   const find = (v: string) => nav(v ? `/?q=${encodeURIComponent(v)}` : '/', { replace: home })
   return <>
     <a className="skip" href="#main">Skip to content</a>
@@ -62,9 +65,17 @@ export function Layout() {
     </div></nav></header>
     <main id="main"><Outlet /></main>
     <footer><div className="wrap">
-      <img src="/logo-tagline.webp" width="990" height="190" alt="Motovance, advancing the world of motoring" loading="lazy" />
-      <p>Cash on delivery across Bangladesh. We call you to confirm every order before it ships.</p>
-      <a className="wa" href={whatsapp('Hello Motovance, I have a question.')} target="_blank" rel="noreferrer"><WhatsAppIcon />WhatsApp {WHATSAPP}</a>
+      <div className="about">
+        <img src="/logo-full.webp" width="998" height="200" alt="Motovance, advancing the world of motoring" loading="lazy" />
+        <p>Motorcycle lights, locks, care and styling, plus ready-made packages. Delivered across Bangladesh, cash on delivery.</p>
+      </div>
+      <nav aria-label="Shop"><h2>Shop</h2>{CATEGORIES.map(c => <Link key={c} to={catUrl(c)}>{c}</Link>)}</nav>
+      <nav aria-label="Ordering"><h2>Ordering</h2><Link to="/#how">How to order</Link><Link to="/#products">All products</Link><Link to="/cart">Your cart</Link></nav>
+      <div className="contact"><h2>Contact</h2>
+        <a href={`tel:${WHATSAPP.replace(/[^+\d]/g, '')}`}><Phone aria-hidden="true" />{WHATSAPP}</a>
+        <a className="wa" href={whatsapp('Hello Motovance, I have a question.')} target="_blank" rel="noreferrer"><WhatsAppIcon />Chat on WhatsApp</a>
+      </div>
+      <small>© {new Date().getFullYear()} Motovance</small>
     </div></footer>
     {pathname !== '/cart' && !pathname.startsWith('/p/') && <a className="wa float" href={whatsapp('Hello Motovance, I have a question.')} target="_blank" rel="noreferrer" aria-label="WhatsApp us"><WhatsAppIcon /><span>WhatsApp us</span></a>}
   </>
@@ -83,11 +94,13 @@ function Loading() {
 function Card({ p, eager }: { p: Product; eager?: boolean }) {
   const { cart, setQty } = useShop()
   const qty = cart[p.id] ?? 0
-  return <li className="card">
+  const pack = p.category === PACKAGES
+  return <li className={pack ? 'card pack' : 'card'}>
     <Link to={`/p/${p.slug}`}>
-      <div className="shot"><img src={small(p.image)} srcSet={small(p.image) !== p.image ? `${small(p.image)} 640w, ${p.image} 1000w` : undefined}
+      <div className="shot"><img src={small(p.image)} srcSet={small(p.image) !== p.image ? `${small(p.image)} 640w, ${p.image} ${pack ? 1400 : 1000}w` : undefined}
         sizes="(max-width: 820px) 60vw, 400px" alt="" width="640" height="640" loading={eager ? 'eager' : 'lazy'} /></div>
       <h3>{p.name}</h3>
+      {pack && <p>{p.description.split('\n')[0]}</p>}
     </Link>
     <div className="buy">
       <Price p={p} />
@@ -182,11 +195,13 @@ export function Home() {
   }
   const lights = products?.filter(p => p.category === 'Lights') ?? []
   const lock = shown('alarm-disc-lock')
+  const packs = products?.filter(p => p.category === PACKAGES) ?? []
+  const singles = list?.filter(p => p.category !== PACKAGES)
   return <>
     <section className="hero" onPointerMove={tilt}>
       <div className="slabs">{slab('led-eyes-backpack', '/hero-backpack.webp', 'red')}{slab('digital-tyre-inflator', '/hero-inflator.webp', 'white')}</div>
       <div className="wrap"><div className="pitch">
-        <h1>Make your bike impossible to miss</h1>
+        <h1><span>Make your bike</span> <span>impossible to miss</span></h1>
         <p>Lights, locks, care and styling for your motorcycle. Pay cash when it reaches your door.</p>
         <div className="actions"><a className="btn" href="#products">Shop all products</a><Link className="btn line" to={catUrl('Lights')}>See the lights</Link></div>
       </div></div>
@@ -199,6 +214,11 @@ export function Home() {
           <span><CatIcon c={c} /><strong>{c}</strong><em>{line}</em></span></Link>
       </li>)}</ul>
     </section>
+
+    {packs.length > 0 && <section className="wrap block packs">
+      <div className="sechead"><h2>Ready-made packages</h2><Link to={catUrl(PACKAGES)}>All {packs.length} packages</Link></div>
+      <ul className="grid">{packs.slice(0, 6).map(p => <Card key={p.id} p={p} />)}</ul>
+    </section>}
 
     {lights.length > 0 && <Night lights={lights} />}
 
@@ -213,16 +233,17 @@ export function Home() {
     </section>}
 
     <section className="wrap block" id="products">
-      <div className="sechead"><h2>Everything in the shop</h2>{products && <span>{products.length} products</span>}</div>
-      {grid}
+      <div className="sechead"><h2>Everything in the shop</h2>{singles && <span>{singles.length} products</span>}</div>
+      {singles ? <ul className="grid">{singles.map(p => <Card key={p.id} p={p} />)}</ul> : <Loading />}
     </section>
 
-    <section className="how"><div className="wrap">
-      <h2>No card needed</h2>
+    <section className="how" id="how"><div className="wrap">
+      <h2>How to order</h2>
       <ol>
-        <li><ShoppingBag aria-hidden="true" /><h3>Order here</h3><p>Pick your products and tell us where you live.</p></li>
-        <li><PhoneCall aria-hidden="true" /><h3>We call you</h3><p>We confirm the price, delivery charge and delivery time.</p></li>
-        <li><Banknote aria-hidden="true" /><h3>Pay at the door</h3><p>Hand over cash when your parcel arrives.</p></li>
+        <li><ShoppingBag aria-hidden="true" /><h3>Choose</h3><p>Add products or a ready-made package to your cart.</p></li>
+        <li><MapPin aria-hidden="true" /><h3>Tell us where</h3><p>Enter your name, mobile number and full address. No account needed.</p></li>
+        <li><PhoneCall aria-hidden="true" /><h3>We call you</h3><p>We confirm the price, delivery charge and delivery time before anything ships.</p></li>
+        <li><Banknote aria-hidden="true" /><h3>Pay at the door</h3><p>Pay in cash when your parcel arrives.</p></li>
       </ol>
     </div></section>
   </>
@@ -242,12 +263,11 @@ export function ProductPage() {
   const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4)
   return <div className="wrap">
     <p className="crumb"><Link to="/">Products</Link> / <Link to={`/?c=${encodeURIComponent(p.category)}`}>{p.category}</Link></p>
-    <div className="detail">
+    <div className={p.category === PACKAGES ? 'detail pack' : 'detail'}>
       <img src={p.image} alt={p.name} width="1000" height="1000" />
       <div>
         <h1>{p.name}</h1>
         <Price p={p} />
-        <p>{p.description}</p>
         {p.price == null && <p className="hint">You can order now. We call you with the price first, and nothing ships until you agree.</p>}
         {p.in_stock ? <>
           <Qty value={qty} onChange={setLocal} label={p.name} min={1} />
@@ -258,6 +278,7 @@ export function ProductPage() {
           <p className="hint" role="status">{inCart > 0 && <>{inCart} in your cart. <Link to="/cart">View cart</Link></>}</p>
         </> : <p className="out">Out of stock</p>}
         <a className="wa" href={whatsapp(`Hello Motovance, I am interested in: ${p.name}\n${location.origin}/p/${p.slug}`)} target="_blank" rel="noreferrer"><WhatsAppIcon />Ask about this on WhatsApp</a>
+        {p.description && <p className="desc">{p.description}</p>}
       </div>
     </div>
     {related.length > 0 && <section><h2>More in {p.category.toLowerCase()}</h2><ul className="grid">{related.map(r => <Card key={r.id} p={r} />)}</ul></section>}

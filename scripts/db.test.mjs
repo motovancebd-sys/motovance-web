@@ -27,9 +27,9 @@ before(async () => {
   await db.exec(`insert into auth.users values ('${admin}'), ('${stranger}'); insert into admins values ('${admin}')`)
   product = (await db.query('select id from products order by sort limit 1')).rows[0].id
 })
-test('seed has 27 products and can be re-run', async () => {
+test('seed has 39 products and can be re-run', async () => {
   await db.exec(fs.readFileSync('supabase/seed.sql', 'utf8'))
-  assert.equal((await db.query('select count(*)::int n from products')).rows[0].n, 27)
+  assert.equal((await db.query('select count(*)::int n from products')).rows[0].n, 39)
 })
 test('order works without a price, and a retry is not saved twice', async () => {
   const id = randomUUID(), a = await order({ id }), b = await order({ id })
@@ -79,7 +79,7 @@ test('admin can manage orders and products; hidden products stay hidden', async 
     assert.ok((await db.query("update orders set status = 'confirmed', delivery_fee = 60 returning id")).rows.length > 0)
     assert.ok((await db.query('update order_items set unit_price = 900 returning id')).rows.length > 0)
     assert.equal((await db.query('update products set active = false where id = $1 returning id', [product])).rows.length, 1)
-    assert.equal((await db.query('select * from products')).rows.length, 27)
+    assert.equal((await db.query('select * from products')).rows.length, 39)
   })
-  await as('anon', null, async () => assert.equal((await db.query('select * from products')).rows.length, 26))
+  await as('anon', null, async () => assert.equal((await db.query('select * from products')).rows.length, 38))
 })

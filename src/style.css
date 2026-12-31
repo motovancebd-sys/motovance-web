@@ -342,3 +342,37 @@ footer { padding-bottom:6rem; }
 @media (max-width:820px) { .plist label { gap:.4rem; font-size:.93rem; } .plist li { column-gap:.65rem; } }
 /* Header logo with its tagline */
 .logo { flex:none; } .logo img { display:block; width:272px; height:auto; } @media (max-width:820px) { .top > .wrap { column-gap:.6rem; } .logo { flex:0 1 auto; min-width:0; } .logo img { width:min(226px,calc(100vw - 9.4rem)); } .top .cartlink { margin-left:auto; } }
+
+/* Packages: wide photos, so no item in the set is cropped. */
+.pack .shot img,.detail.pack > img { aspect-ratio:4/3; } .card.pack p { padding:.3rem .35rem 0; color:#555; }
+.packs { padding-top:0; }
+@media (max-width:820px) {
+  .packs { padding-top:0; } .packs .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:82%; gap:1rem; overflow-x:auto; scroll-snap-type:x proximity; margin-inline:-1rem; padding:0 1rem .5rem; scroll-padding-inline:1rem; } .packs .grid .card { grid-column:auto; scroll-snap-align:start; }
+  .results .grid .pack { grid-column:span 2; }
+}
+/* Product details keep the line breaks and gaps typed in the admin panel. */
+.desc { white-space:pre-wrap; overflow-wrap:anywhere; }
+.detail { align-items:start; }
+
+/* Hero: the title is always two lines. On phones the order is title, photo, buttons. */
+.hero h1 span { display:block; white-space:nowrap; }
+@media (min-width:821px) { .hero h1 { font-size:clamp(2rem,4.05vw,3.6rem); } }
+@media (max-width:820px) {
+  .hero { flex-direction:column; padding-block:2rem; } .hero .wrap,.pitch { display:contents; } .hero :is(h1,p,.actions) { position:relative; z-index:1; margin-inline:1rem; }
+  .hero h1 { font-size:min(9.4vw,4rem); } .hero p { margin-block:.9rem 0; } .slabs { order:1; } .hero .actions { order:2; margin-top:.5rem; } .hero .actions .btn { flex:1 1 auto; padding-inline:1rem; white-space:nowrap; }
+}
+
+/* Light sections in place of the dark ones. */
+.night { background:linear-gradient(#eef2f9,#e3e9f4); color:var(--ink); } .night .price.ask { color:#555; } .night .out { color:var(--redd); } .night :focus-visible { outline-color:var(--ink); } .night .rail { scrollbar-color:var(--red) #d3dbe8; }
+.railnav button:focus-visible { outline-color:var(--ink); }
+.how ol { grid-template-columns:repeat(4,1fr); gap:1.25rem; } .how li { grid-template-columns:1fr; row-gap:.35rem; } .how li > .lucide { grid-row:auto; margin-bottom:.6rem; } .how p { color:#555; margin:0; }
+@media (max-width:1000px) { .how ol { grid-template-columns:1fr 1fr; } }
+@media (max-width:820px) { .how ol { grid-template-columns:1fr; } .how li { grid-template-columns:auto 1fr; } .how li > .lucide { grid-row:span 2; margin:0; } }
+#how,#products { scroll-margin-top:130px; }
+footer { background:var(--sand); color:var(--ink); padding:3.5rem 0 5.5rem; }
+footer .wrap { display:grid; grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:2.5rem; align-items:start; } footer .about { display:grid; gap:1rem; } footer img { width:260px; } footer p { max-width:34ch; }
+footer h2 { font-size:1.1rem; margin-bottom:.5rem; } footer nav,.contact { display:grid; justify-items:start; } footer :is(nav,.contact) a:not(.wa) { display:inline-flex; align-items:center; gap:.5rem; min-height:40px; text-decoration:none; } footer :is(nav,.contact) a:not(.wa):hover { color:var(--redd); text-decoration:underline; text-underline-offset:4px; } .contact .wa { margin-top:.5rem; }
+footer small { grid-column:1/-1; font-size:.95rem; color:#555; }
+@media (max-width:1000px) { footer .wrap { grid-template-columns:1fr 1fr; } }
+@media (max-width:820px) { footer .wrap { gap:2rem 1rem; } footer :is(.about,.contact) { grid-column:1/-1; } footer a:not(.wa) { min-height:44px!important; } }
+.how li { grid-template-rows:auto auto 1fr; } @media (max-width:820px) { .how li { grid-template-rows:auto 1fr; } .slabs { height:255px; } .slab { top:24px; bottom:24px; } }

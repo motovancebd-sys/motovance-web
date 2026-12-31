@@ -26,5 +26,111 @@ insert into public.products (slug, name, category, description, image, sort) val
 ('pump-spray-bottle', 'Pump Pressure Spray Bottle', 'Cleaning & care', 'Hand-pumped pressure sprayer with a spare nozzle, for washing your bike at home.', '/products/pump-spray-bottle.webp', 23),
 ('matte-black-sunglasses', 'Matte Black Sunglasses', 'Riding gear', 'Dark-tinted sunglasses with a matte black frame.', '/products/matte-black-sunglasses.webp', 24),
 ('bicycle-chain-oil', 'Bicycle Chain Oil, 100 ml', 'Cleaning & care', 'Chain oil in a bottle with a fine nozzle for the chain and cassette.', '/products/bicycle-chain-oil.webp', 25),
-('black-protective-tape', 'Black Protective Tape', 'Styling', 'Roll of black protective tape.', '/products/black-protective-tape.webp', 26)
+('black-protective-tape', 'Black Protective Tape', 'Styling', 'Roll of black protective tape.', '/products/black-protective-tape.webp', 26),
+('signature-platinum-pack', 'Signature Platinum Pack', 'Packages', 'Our LED backpack with lights, inflator and lock.
+
+What’s inside:
+• LED eyes hard shell backpack
+• LED devil eyes display
+• Digital tyre inflator kit
+• Alarm cable lock
+• Remote control strobe light
+• USB helmet tail light
+• Black and white dragon figures
+• Blue gem valve caps', '/products/signature-platinum-pack.webp', 27),
+('bike-wash-master-kit', 'Bike Wash Master Kit', 'Packages', 'Everything for a full wash, polish and touch-up at home.
+
+What’s inside:
+• Pump pressure spray bottle
+• Weldtite Snow Foam, 500 ml
+• MOTOCARE Dashboard Polish, 500 ml
+• Bicycle chain oil, 100 ml
+• Chain cleaning brush
+• Microfibre drying cloth
+• Paint touch-up pen', '/products/bike-wash-master-kit.webp', 28),
+('night-rider-lighting-combo', 'Night Rider Lighting Combo', 'Packages', 'Lights and shine for riding after dark.
+
+What’s inside:
+• Remote control strobe light
+• USB helmet tail light
+• Chrome LED indicator lights
+• Blue gem valve caps', '/products/night-rider-lighting-combo.webp', 29),
+('rider-security-bundle', 'Rider Security Bundle', 'Packages', 'Two locks for when you park.
+
+What’s inside:
+• Alarm disc lock with reminder cable
+• Combination cable lock', '/products/rider-security-bundle.webp', 30),
+('commuter-essentials-box', 'Commuter Essentials Box', 'Packages', 'For daily riding in rain and traffic.
+
+What’s inside:
+• Helmet visor rain film
+• Blind spot mirrors
+• USB helmet tail light
+• Combination cable lock
+• Blue gem valve caps', '/products/commuter-essentials-box.webp', 31),
+('ride-with-love-gift-pack', 'Ride With Love Gift Pack', 'Packages', 'A gift for someone who loves their bike.
+
+What’s inside:
+• Black dragon figure
+• Remote control strobe light
+• USB helmet tail light
+• Chrome LED indicator lights
+• Blue gem valve caps
+• Microfibre drying cloth', '/products/ride-with-love-gift-pack.webp', 32),
+('essential-bike-wash-kit', 'Essential Bike Wash Kit', 'Packages', 'The basics for a clean bike.
+
+What’s inside:
+• Pump pressure spray bottle
+• Weldtite Snow Foam, 500 ml
+• Chain cleaning brush
+• Microfibre drying cloth', '/products/essential-bike-wash-kit.webp', 33),
+('grand-tourer-complete-pack', 'Grand Tourer Complete Pack', 'Packages', 'Tyres, security, care and lights for long trips.
+
+What’s inside:
+• Digital tyre inflator kit
+• Alarm disc lock with reminder cable
+• Alarm cable lock
+• XC Care Chain Lubricant, 280 ml
+• Chain cleaning brush
+• Microfibre drying cloth
+• Remote control strobe light
+• USB helmet tail light
+• Black dragon figure
+• Blue gem valve caps', '/products/grand-tourer-complete-pack.webp', 34),
+('tour-essential-kit', 'Tour Essential Kit', 'Packages', 'Air, chain care and locks for the road.
+
+What’s inside:
+• Portable air inflator
+• Alarm disc lock with reminder cable
+• Alarm cable lock
+• XC Care Chain Lubricant, 280 ml
+• Chain cleaning brush
+• USB helmet tail light', '/products/tour-essential-kit.webp', 35),
+('comfort-style-pack', 'Comfort & Style Pack', 'Packages', 'Better grip, clearer view and a bit of colour.
+
+What’s inside:
+• Textured handlebar grips
+• Black protective tape
+• Helmet visor rain film
+• Blind spot mirrors
+• Microfibre drying cloth
+• LED valve cap lights', '/products/comfort-style-pack.webp', 36),
+('young-rider-starter-box', 'Young Rider Starter Box', 'Packages', 'A first set of care, safety and light.
+
+What’s inside:
+• Helmet visor rain film
+• Blind spot mirrors
+• USB helmet tail light
+• Chrome LED indicator lights
+• Alarm cable lock
+• Bicycle chain oil, 100 ml
+• Chain cleaning brush', '/products/young-rider-starter-box.webp', 37),
+('biker-buddy-gift-box', 'Biker Buddy Gift Box', 'Packages', 'A ready gift for a riding friend.
+
+What’s inside:
+• Textured handlebar grips
+• Grey protective tape
+• Alarm cable lock
+• LED valve cap lights
+• Microfibre drying cloth', '/products/biker-buddy-gift-box.webp', 38)
 on conflict (slug) do nothing;
