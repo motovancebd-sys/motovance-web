@@ -47,5 +47,5 @@ Run both again after changing code. Prices, stock and products change instantly 
 
 - Shop: https://motovancebd.com (also www.motovancebd.com and motovance-shop.motovancebd.workers.dev)
 - Admin: https://motovancebd.com/admin
-- Publish a change: `npm run build`, then `npx wrangler deploy`. The domain settings are in `wrangler.jsonc`.
+- Publish a change: push to `main`. Cloudflare runs the tests, builds the shop and publishes it. See [Publishing](docs/HOW-IT-WORKS.md#publishing).
 - `.env.local` connects this folder to the live database. To try things safely, use the `shop-preview` entry in `.claude/launch.json`, which keeps everything in the browser.

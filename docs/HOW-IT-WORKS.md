@@ -105,6 +105,25 @@ An admin is a Supabase user whose id is in the `admins` table. Row-level securit
 `npm test` runs the database rules in a temporary local database, plus the sales and order calculations.
 It never touches the live shop.
 
+## Publishing
+
+Every push to `main` on GitHub publishes the shop by itself:
+
+```mermaid
+flowchart LR
+  P[Push to main] --> T[npm test] --> B[npm run build] --> D[npx wrangler deploy] --> L[motovancebd.com]
+```
+
+If a test or the build fails, publishing stops and the current shop stays online.
+
+- **See progress:** Cloudflare, **Workers & Pages > motovance-shop > Deployments**.
+- **Settings:** the same page, **Settings > Builds**. `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` are stored there
+  as build variables. A build without them stops on purpose, because that shop could not take orders.
+- **By hand, if ever needed:** `npm run build`, then `npx wrangler deploy`, on a computer with `.env.local`.
+- **Other branches** get a preview copy that uses the live database, so a test order there is a real order.
+
+Prices, stock and products don't need publishing. Change them in `/admin`.
+
 ## If something goes wrong
 
 - **Shop says products can't load or orders fail:** check that the Supabase project isn't paused. Free projects
