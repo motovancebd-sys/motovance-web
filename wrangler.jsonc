@@ -1,0 +1,11 @@
+{
+  "name": "motovance-shop",
+  "compatibility_date": "2026-12-01",
+  // Keeps https://motovance-shop.motovancebd.workers.dev working next to the shop's own domain.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "motovancebd.com", "custom_domain": true },
+    { "pattern": "www.motovancebd.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
